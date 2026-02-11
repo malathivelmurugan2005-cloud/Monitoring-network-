@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Traffic Monitoring System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            color: #00ffcc;
+        }
+        .box {
+            background: #1e293b;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        .alert {
+            color: red;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            background: #00ffcc;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 Network Traffic Monitoring System</h1>
+
+<div class="box">
+    <p>Upload Speed: <span id="upload">0</span> KB/s</p>
+    <p>Download Speed: <span id="download">0</span> KB/s</p>
+    <p>Port Status: <span id="portStatus">Safe</span></p>
+    <p id="alertMessage" class="alert"></p>
+</div>
+
+<button onclick="startMonitoring()">Start Monitoring</button>
+
+<script>
+
+let suspiciousPorts = [21, 22, 23, 445, 3389];
+let trafficThreshold = 800; // simulated threshold
+
+function startMonitoring() {
+    setInterval(() => {
+
+        // Simulated random traffic
+        let upload = Math.floor(Math.random() * 1000);
+        let download = Math.floor(Math.random() * 1000);
+
+        document.getElementById("upload").innerText = upload;
+        document.getElementById("download").innerText = download;
+
+        // Detect High Traffic (Simulated DDoS)
+        if (download > trafficThreshold) {
+            document.getElementById("alertMessage").innerText =
+                "🚨 High Incoming Traffic Detected! Possible DDoS Attack!";
+        } else {
+            document.getElementById("alertMessage").innerText = "";
+        }
+
+        // Simulate Port Check
+        let randomPort = Math.floor(Math.random() * 5000);
+        if (suspiciousPorts.includes(randomPort)) {
+            document.getElementById("portStatus").innerText =
+                "⚠ Suspicious Port Activity on Port " + randomPort;
+            document.getElementById("portStatus").style.color = "red";
+        } else {
+            document.getElementById("portStatus").innerText = "Safe";
+            document.getElementById("portStatus").style.color = "lightgreen";
+        }
+
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
